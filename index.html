@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CRM local para organizar tus conversaciones de WhatsApp, archivos de Drive y recordatorios en Codex.">
+  <title>CRM Agéntico · WhatsApp, Drive y Codex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#inicio"><span class="mark" aria-hidden="true">↗</span> CRM Agéntico</a>
+    <nav aria-label="Navegación">
+      <a href="#funciones">Funciones</a>
+      <a href="#instalacion">Instalación</a>
+    </nav>
+    <a class="repo" href="https://github.com/MauricioPerera/crm-agentico-landing">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero wrap">
+      <div class="intro">
+        <p class="platform"><span></span> Complemento para Codex en Windows</p>
+        <h1>Un CRM que<br>empieza en<br><em>WhatsApp.</em></h1>
+        <p class="lead">Encuentra conversaciones, organiza archivos en Drive y recibe recordatorios de seguimiento en Codex.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/MauricioPerera/crm-agentico/releases/tag/v0.1.0">Abrir beta privada <span aria-hidden="true">↗</span></a>
+          <a class="button outline" href="#instalacion">Ver instalación <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <section class="preview" aria-label="Vista de ejemplo del CRM">
+        <div class="preview-top"><span>● &nbsp; Ejemplo de actividad</span><span>CRM / 01</span></div>
+        <div class="console">
+          <div class="console-header"><span class="mark" aria-hidden="true">↗</span><div><b>Espacio de trabajo</b><small>Seguimiento de proyectos</small></div><span class="active-status">● Activo</span></div>
+          <div class="tabs" role="tablist" aria-label="Flujos de trabajo">
+            <button type="button" role="tab" id="tab-whatsapp" aria-controls="demo" aria-selected="true" data-preview="whatsapp">WhatsApp</button>
+            <button type="button" role="tab" id="tab-tareas" aria-controls="demo" aria-selected="false" data-preview="tareas" tabindex="-1">Tareas</button>
+            <button type="button" role="tab" id="tab-drive" aria-controls="demo" aria-selected="false" data-preview="drive" tabindex="-1">Drive</button>
+          </div>
+          <div class="items" id="demo" role="tabpanel" aria-labelledby="tab-whatsapp" tabindex="0">
+            <div class="item"><span class="item-icon mint" aria-hidden="true">↙</span><div><b>Mensaje de un chat autorizado</b><small>Cliente · Proyecto Aurora</small></div><time>10:38</time></div>
+            <div class="item"><span class="item-icon peach" aria-hidden="true">◷</span><div><b>Revisar propuesta final</b><small>Recordatorio para hoy</small></div><time>15:00</time></div>
+            <div class="item"><span class="item-icon lilac" aria-hidden="true">⌑</span><div><b>Propuesta de proyecto.pdf</b><small>Adjunto verificado en Drive</small></div><time>10:41</time></div>
+          </div>
+          <div class="flow"><span>WhatsApp</span><i>→</i><span>SQLite</span><i>→</i><span>Codex</span></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="features wrap" id="funciones">
+      <h2>De la conversación al seguimiento</h2>
+      <div class="features-grid">
+        <article><span class="feature-icon mint" aria-hidden="true">↙</span><h3>Chats autorizados</h3><p>Consulta mensajes, reacciones y lecturas de los chats que elijas. El historial se guarda en SQLite en tu equipo.</p></article>
+        <article><span class="feature-icon peach" aria-hidden="true">◷</span><h3>Tareas y recordatorios</h3><p>Pide un recordatorio desde tu chat propio de WhatsApp. Con Luna autorizado, el CRM también puede proponer seguimiento de WhatsApp y Gmail.</p></article>
+        <article><span class="feature-icon lilac" aria-hidden="true">⌑</span><h3>Documentos en Drive</h3><p>Recupera adjuntos por conversación o fecha y crea reportes, propuestas y registros a partir de plantillas editables.</p></article>
+      </div>
+    </section>
+
+    <section class="install wrap" id="instalacion">
+      <div><h2>Conecta tu CRM</h2><p>Necesitas Windows, Codex de escritorio y acceso a la beta privada en GitHub.</p></div>
+      <ol><li><b>Descarga y extrae el ZIP.</b> Abre <code>Instalar.cmd</code> para agregar el complemento y abrir su panel.</li><li><b>Vincula WhatsApp.</b> Escanea el QR y elige un chat de Codex para recibir avisos.</li><li><b>Selecciona tus chats.</b> Autoriza personas o grupos desde Codex. Conecta Google y Luna si quieres usar Drive o seguimiento automático.</li></ol>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><a class="brand" href="#inicio"><span class="mark" aria-hidden="true">↗</span> CRM Agéntico</a><a href="https://github.com/MauricioPerera/crm-agentico/releases">Versiones de la beta privada <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
