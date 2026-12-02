@@ -1,21 +1,9 @@
-# Instala CRM Agéntico en mi equipo
+# Configura CRM Agéntico desde el repositorio
 
-Quiero que instales y configures CRM Agéntico conmigo. Estoy usando Codex de escritorio en Windows y prefiero que hagas tú los pasos técnicos con las herramientas disponibles. Háblame en español, con pasos cortos y los mismos nombres que veo en pantalla. Pídeme una sola acción a la vez cuando necesites que intervenga y continúa cuando la complete.
+Ayúdame a reproducir el flujo de CRM Agéntico en Codex de escritorio para Windows. Haz los pasos técnicos desde la terminal y pide mi intervención para escanear el QR o elegir la conversación de WhatsApp. Usa el [repositorio privado del CRM](https://github.com/MauricioPerera/crm-agentico) y sigue los apartados **Vincular WhatsApp** y **Conectar el MCP y activar los eventos en Codex** de su README.
 
-## 1. Prepara la instalación
-
-- Comprueba que tienes acceso a mi PC con Windows. Busca una instalación existente de **CRM Agéntico** en Codex y en el menú Inicio. Si ya funciona, abre su panel y continúa desde el paso que falte. Conserva las sesiones, los datos y los chats ya autorizados.
-- Para una instalación nueva, usa la [beta oficial v0.1.0](https://github.com/MauricioPerera/crm-agentico/releases/tag/v0.1.0). Descarga `crm-agentico-windows-0.1.0.zip` y `crm-agentico-windows-0.1.0.zip.sha256`. Si GitHub requiere mi sesión, abre la página y guíame para iniciar sesión y descargar los dos archivos en **Descargas**. Si mi cuenta carece de acceso, explícame que necesito una invitación a la beta y espera. Si ya adjunté el ZIP, úsalo y obtén su huella de la versión oficial.
-- Antes de ejecutar el instalador, calcula el SHA-256 del ZIP y compáralo con el archivo oficial. Si falta la huella o el resultado difiere, detente y explica qué falta. Extrae el ZIP completo en una carpeta de mi usuario y abre `crm-agentico/Instalar.cmd`. Usa el instalador del paquete para preparar las dependencias. Si Windows muestra una advertencia o una aprobación, dime qué aparece y deja que yo la revise. Mantén las contraseñas, los códigos, los tokens y la imagen del QR fuera de esta conversación.
-
-## 2. Vincula WhatsApp y configura los avisos
-
-- Espera a que aparezca el panel **CRM Agéntico**. Si muestra un QR, guíame en mi teléfono a **WhatsApp → Dispositivos vinculados → Vincular un dispositivo** y espera a que lo escanee. Comprueba que el panel indique **WhatsApp conectado** antes de continuar.
-- Pulsa **Buscar chats**. Usa este chat de Codex si puedes identificarlo con certeza y está disponible. Si hay varias coincidencias, muéstrame sus nombres y espera mi elección. Selecciona el chat y pulsa **Activar avisos**.
-- Pregúntame qué persona o grupo quiero archivar. Autoriza únicamente mi elección con las herramientas de CRM Agéntico. Si el MCP presenta varias coincidencias, espera a que seleccione una. Usa los mensajes nuevos para la prueba. Importa el historial solo si te lo pido.
-
-## 3. Verifica y ofrece las conexiones opcionales
-
-- Comprueba que el complemento aparece en Codex y ejecuta `whatsapp_status` para validar la conexión. Si una primera instalación requiere recargar Codex, guíame para hacerlo y retoma desde la verificación. Si quiero probar los avisos, pídeme que escriba un mensaje neutro en el chat autorizado y comprueba que el evento llegue al chat elegido.
-- Pregúntame si quiero usar Drive o el seguimiento con Gmail y Luna. Para Drive, ayúdame a conectar Google en Codex y pulsa **Configurar Drive**. Para seguimiento, ayúdame a conectar Gmail, pulsa **Autorizar Luna**, espera a que complete la autorización en el navegador y luego pulsa **Activar seguimiento**. Reutiliza cualquier autorización que ya funcione. Si alguna conexión falla, dime cuál y conserva la instalación básica.
-- Al terminar, dime qué quedó instalado, qué conexiones verificaste y qué pasos siguen pendientes. Si este chat carece de acceso a mi equipo, abre la guía conmigo en Codex de escritorio o dame solo el siguiente paso visible que pueda hacer.
+1. Usa la carpeta del repositorio si ya está abierta en Codex. Si aún no tengo una copia, clona el repositorio con mi sesión de GitHub y abre esa carpeta en Codex. Si la cuenta carece de acceso, indícame cómo solicitarlo.
+2. Comprueba los requisitos de Node del repositorio. Ejecuta `npm ci`, prepara `.env` como indica el README si aún no existe y ejecuta `npm start` en una terminal que quede abierta. Conserva la configuración, la sesión y la base que ya existan en el proyecto. Cuando la terminal muestre el QR, indícame que lo escanee desde **WhatsApp → Dispositivos vinculados → Vincular un dispositivo**. Espera a que aparezca **WhatsApp conectado**.
+3. Configura el MCP local `whatsapp_history` en `.codex/config.toml` del repositorio. Usa `node` y la ruta absoluta a `src/codex-mcp.js` como indica el README. Comprueba la conexión con `whatsapp_status`. Pídeme que elija qué conversación de WhatsApp archivar. Si el MCP encuentra varias coincidencias para un nombre, espera mi elección.
+4. Usa el ID de este chat de Codex para el destino de los eventos. Si puedes leer `CODEX_THREAD_ID` desde este mismo chat, utiliza ese valor. Si el ID no está disponible, pregúntame cuál usar. Desde el repositorio, ejecuta `npm run watch -- --authorized-chats --thread=UUID --self-commands`, sustituyendo `UUID` por el ID. Para los recordatorios, ejecuta `npm run watch -- --task-reminders --thread=UUID` en otra terminal.
+5. Pídeme que genere un mensaje de prueba en la conversación autorizada y confirma qué evento llegó a este chat de Codex. Al terminar, dime cuáles pasos comprobaste y cuáles siguen pendientes.

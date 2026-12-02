@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="styles.css?v=2" rel="stylesheet">
-  <script src="preview.js?v=2" defer></script>
+  <link href="styles.css?v=3" rel="stylesheet">
+  <script src="copy-prompt.js" defer></script>
 </head>
 <body>
   <header class="top wrap">
@@ -18,36 +18,27 @@
       <a href="#funciones">Funciones</a>
       <a href="#instalacion">Instalación</a>
     </nav>
-    <a class="repo" href="https://github.com/MauricioPerera/crm-agentico" aria-label="Complemento en GitHub (repositorio privado)">Complemento <span aria-hidden="true">↗</span></a>
+    <a class="repo" href="https://github.com/MauricioPerera/crm-agentico" aria-label="Repositorio privado del CRM en GitHub">Repositorio <span aria-hidden="true">↗</span></a>
   </header>
 
   <main id="inicio">
     <section class="hero wrap">
       <div class="intro">
-        <p class="platform"><span></span> Complemento para Codex en Windows</p>
+        <p class="platform"><span></span> MCP local para Codex</p>
         <h1>Un CRM que<br>empieza en<br><em>WhatsApp.</em></h1>
         <p class="lead">Encuentra conversaciones, organiza archivos en Drive y recibe recordatorios de seguimiento en Codex.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/MauricioPerera/crm-agentico/releases/tag/v0.1.0">Abrir beta privada <span aria-hidden="true">↗</span></a>
-          <a class="button outline" href="#instalacion">Instalar con IA <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="#instalacion">Configurar con Codex <span aria-hidden="true">↗</span></a>
+          <a class="button outline" href="https://github.com/MauricioPerera/crm-agentico#vincular-whatsapp">Leer instrucciones <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <section class="preview" aria-label="Vista de ejemplo del CRM">
-        <div class="preview-top"><span>● &nbsp; Ejemplo de actividad</span><span>CRM / 01</span></div>
-        <div class="console">
-          <div class="console-header"><span class="mark" aria-hidden="true">↗</span><div><b>Espacio de trabajo</b><small>Seguimiento de proyectos</small></div><span class="active-status">● Activo</span></div>
-          <div class="tabs" role="tablist" aria-label="Flujos de trabajo">
-            <button type="button" role="tab" id="tab-whatsapp" aria-controls="demo" aria-selected="true" data-preview="whatsapp">WhatsApp</button>
-            <button type="button" role="tab" id="tab-tareas" aria-controls="demo" aria-selected="false" data-preview="tareas" tabindex="-1">Tareas</button>
-            <button type="button" role="tab" id="tab-drive" aria-controls="demo" aria-selected="false" data-preview="drive" tabindex="-1">Drive</button>
-          </div>
-          <div class="items" id="demo" role="tabpanel" aria-labelledby="tab-whatsapp" tabindex="0">
-            <div class="item"><span class="item-icon mint" aria-hidden="true">↙</span><div><b>Mensaje de un chat autorizado</b><small>Cliente · Proyecto Aurora</small></div><time>10:38</time></div>
-            <div class="item"><span class="item-icon peach" aria-hidden="true">◷</span><div><b>Revisar propuesta final</b><small>Recordatorio para hoy</small></div><time>15:00</time></div>
-            <div class="item"><span class="item-icon lilac" aria-hidden="true">⌑</span><div><b>Propuesta de proyecto.pdf</b><small>Adjunto verificado en Drive</small></div><time>10:41</time></div>
-          </div>
-          <div class="flow"><span>WhatsApp</span><i>→</i><span>SQLite</span><i>→</i><span>Codex</span></div>
-        </div>
+      <section class="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Desde el repositorio</h2>
+        <ol>
+          <li>Arranca el servidor y escanea el QR en la terminal.</li>
+          <li>Conecta el MCP local y autoriza una conversación de WhatsApp.</li>
+          <li>Arranca el suscriptor con el ID del chat de Codex que recibirá los eventos.</li>
+        </ol>
       </section>
     </section>
 
@@ -61,20 +52,20 @@
     </section>
 
     <section class="install wrap" id="instalacion">
-      <div><h2>Instala con ayuda de Codex</h2><p>Necesitas Windows, Codex de escritorio y acceso a la beta privada en GitHub.</p></div>
+      <div><h2>Configura con ayuda de Codex</h2><p>Necesitas Windows, Codex de escritorio y acceso al repositorio privado en GitHub.</p></div>
       <div>
-        <p id="copy-instructions" hidden>Copia el prompt y pégalo en un chat de Codex de escritorio. Codex prepara el instalador y te avisa cuándo escanear el QR o autorizar una cuenta.</p>
-        <noscript><p>Descarga la guía, adjúntala en Codex de escritorio y escribe «Instala CRM Agéntico siguiendo esta guía».</p></noscript>
+        <p id="copy-instructions" hidden>Copia el prompt y pégalo en Codex de escritorio. Codex te acompaña al arrancar el servidor y conectar WhatsApp y el MCP.</p>
+        <noscript><p>Descarga la guía, adjúntala en Codex de escritorio y pide que siga esos pasos.</p></noscript>
         <div class="actions">
           <button class="button primary" id="copy-install-prompt" type="button" hidden>Copiar prompt</button>
           <a class="button outline" href="instalar-con-ia.md" download="instalar-con-ia.md">Descargar guía (.md) <span aria-hidden="true">↓</span></a>
         </div>
-        <textarea id="install-prompt" aria-label="Prompt de instalación" rows="4" readonly hidden>Instala CRM Agéntico en mi PC con Windows siguiendo la guía oficial en https://mauricioperera.github.io/crm-agentico-landing/instalar-con-ia.md. Haz los pasos técnicos y avísame cuando necesites que intervenga.</textarea>
+        <textarea id="install-prompt" aria-label="Prompt de configuración" rows="4" readonly hidden>Configura CRM Agéntico desde el repositorio siguiendo la guía en https://mauricioperera.github.io/crm-agentico-landing/instalar-con-ia.md. Haz los pasos técnicos y avísame cuando necesites que intervenga.</textarea>
         <p id="copy-install-status" role="status"></p>
       </div>
     </section>
   </main>
 
-  <footer class="wrap footer"><a class="brand" href="#inicio"><span class="mark" aria-hidden="true">↗</span> CRM Agéntico</a><a href="https://github.com/MauricioPerera/crm-agentico/releases">Versiones de la beta privada <span aria-hidden="true">↗</span></a></footer>
+  <footer class="wrap footer"><a class="brand" href="#inicio"><span class="mark" aria-hidden="true">↗</span> CRM Agéntico</a><a href="https://github.com/MauricioPerera/crm-agentico">Repositorio privado <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
